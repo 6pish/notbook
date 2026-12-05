@@ -1,0 +1,306 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+/* کلاس مهم برای مخفی کردن المان‌ها (رفع مشکل صفحه قفل) */
+.hidden { display: none !important; }
+
+:root {
+  --primary: #4dabf7;
+  --primary-dark: #1971c2;
+  --bg: #eef2f7;
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --muted: #868e96;
+  --border: #e0e6ed;
+  --c-title: #4dabf7;
+  --c-body: #51cf66;
+  --c-reminder: #f59f00;
+  --c-save: #40c057;
+}
+
+body { background: var(--bg); min-height: 100vh; padding: 10px 5px; color: var(--text); }
+.app { max-width: 100%; margin: 0 auto; padding: 0 10px; }
+
+/* نوار بالا */
+.lang-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.lang-buttons { display: flex; gap: 6px; }
+.lang-btn { padding: 6px 12px; border: 1.5px solid var(--border); background: #fff; border-radius: 20px; font-size: 12px; cursor: pointer; color: var(--text); transition: all 0.2s; }
+.lang-btn:hover { border-color: var(--primary); }
+.lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+
+.top-icons { display: flex; gap: 8px; }
+.icon-btn { background: #fff; border: 1.5px solid var(--border); width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); transition: all 0.2s; }
+.icon-btn:hover { background: #f1f3f5; border-color: var(--primary); }
+
+/* هدر */
+.top-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 0 5px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html[dir="ltr"] .top-actions-row { flex-direction: row-reverse; }
+
+.top-text-block { display: flex; flex-direction: column; align-items: flex-start; text-align: right; gap: 4px; }
+html[dir="ltr"] .top-text-block { text-align: left; align-items: flex-start; }
+
+.top-text-line1 { font-size: 15px; font-weight: 800; color: #e67700; letter-spacing: 0.5px; }
+.top-text-line2 { font-family: 'Tahoma', 'Segoe UI', serif; font-size: 13px; font-weight: 900; color: #1971c2; }
+
+/* دکمه‌ها */
+.btn-all-notes { display: flex; align-items: center; gap: 6px; padding: 10px 16px; background: linear-gradient(135deg, var(--primary), #74c0fc); color: #fff; border: none; border-radius: 12px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px rgba(77,171,247,0.35); transition: transform 0.15s, box-shadow 0.15s; }
+.btn-all-notes:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(77,171,247,0.5); }
+
+/* کارت */
+.card { background: var(--card-bg); border-radius: 16px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); margin-bottom: 16px; overflow: hidden; }
+.card-header { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.card-header h2 { font-size: 15px; font-weight: 700; }
+.card-body { padding: 16px; }
+.editor-header { background: linear-gradient(90deg, #e7f5ff, #f8f9fa); border-right: 4px solid var(--c-title); }
+html[dir="ltr"] .editor-header { border-right: none; border-left: 4px solid var(--c-title); }
+.editor-header h2 { color: var(--primary-dark); }
+
+/* فیلدها */
+.field { margin-bottom: 14px; }
+.field-label { display: inline-block; font-size: 13px; font-weight: 700; margin-bottom: 6px; padding: 4px 10px; border-radius: 6px; }
+.label-title { background: #e7f5ff; color: var(--c-title); }
+.label-body { background: #ebfbee; color: #2b8a3e; }
+.label-reminder { background: #fff9db; color: #e67700; }
+.label-group { background: #f3f0ff; color: #6741d9; }
+.field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: #fbfcfd; transition: border-color 0.2s; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--primary); background: #fff; }
+.field textarea { resize: vertical; }
+#noteTitle { border-right: 3px solid var(--c-title); }
+#noteBody { border-right: 3px solid var(--c-body); }
+#noteGroup { border-right: 3px solid #6741d9; color: #6741d9; font-weight: 600; }
+#newGroupName { border-right: 3px solid #6741d9; margin-top: 8px; }
+html[dir="ltr"] #noteTitle { border-right: none; border-left: 3px solid var(--c-title); }
+html[dir="ltr"] #noteBody { border-right: none; border-left: 3px solid var(--c-body); }
+html[dir="ltr"] #noteGroup { border-right: none; border-left: 3px solid #6741d9; }
+html[dir="ltr"] #newGroupName { border-right: none; border-left: 3px solid #6741d9; }
+
+/* فیلتر لیست */
+.filter-bar { padding: 10px 14px; background: #f8f9fa; border-bottom: 1px solid var(--border); }
+.filter-select { width: 100%; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 600; font-family: inherit; color: #495057; background: #fff; cursor: pointer; outline: none; }
+.filter-select:focus { border-color: var(--primary); }
+
+/* انتخابگر تاریخ و ساعت */
+.reminder-picker { background: linear-gradient(135deg, #fffdf5, #fff9e6); border: 1.5px solid #ffe066; border-radius: 12px; padding: 8px; position: relative; }
+.reminder-picker::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 3px; background: var(--c-reminder); border-radius: 0 12px 12px 0; }
+html[dir="ltr"] .reminder-picker::before { right: auto; left: 0; border-radius: 12px 0 0 12px; }
+.rem-pane { display: flex; flex-direction: column; gap: 6px; }
+.date-part { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 4px; }
+.date-part select { width: 100%; padding: 7px 18px 7px 6px; border: 1px solid #ffe066; border-radius: 7px; font-size: 12px; font-family: inherit; background: #fff; color: var(--text); font-weight: 600; cursor: pointer; text-align: center; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%23e67700' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: left 5px center; transition: all 0.15s; }
+html[dir="ltr"] .date-part select { background-position: right 5px center; }
+.date-part select:focus { outline: none; border-color: var(--c-reminder); box-shadow: 0 0 0 2px rgba(245,159,0,0.2); }
+.time-part { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #ffe066; border-radius: 9px; padding: 8px; cursor: pointer; transition: all 0.15s; }
+.time-part:active { background: #f8f9fa; }
+.time-part:hover { border-color: var(--c-reminder); }
+.time-display { font-size: 16px; font-weight: 700; color: var(--c-reminder); font-family: 'Segoe UI', Tahoma, sans-serif; letter-spacing: 2px; direction: ltr; }
+.hidden-reminder { display: none !important; }
+
+/* دکمه ذخیره */
+.btn-save { width: 100%; padding: 13px; background: var(--c-save); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: background 0.2s; }
+.btn-save:active { background: #2f9e44; }
+
+/* پنجره انتخاب ساعت */
+.time-picker-box { max-width: 320px !important; border-radius: 20px !important; }
+.time-picker-header h2 { font-size: 14px !important; display: flex; align-items: center; gap: 6px; }
+.time-picker-body { padding: 24px 20px !important; display: flex; flex-direction: column; align-items: center; gap: 16px; background: #f8f9fa; }
+.time-picker-display { display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.tp-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tp-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.tp-input { width: 80px; height: 70px; font-size: 36px; font-weight: 800; color: var(--c-reminder); text-align: center; background: #fff; border: 2px solid var(--border); border-radius: 16px; font-family: 'Segoe UI', Tahoma, sans-serif; outline: none; transition: all 0.2s; }
+.tp-input:focus { border-color: var(--c-reminder); box-shadow: 0 0 0 4px rgba(245,159,0,0.15); background: #fffdf5; }
+.tp-colon { font-size: 36px; font-weight: 800; color: var(--c-reminder); margin-top: 26px; }
+.time-picker-shortcuts { display: flex; gap: 8px; width: 100%; justify-content: center; }
+.tp-btn-now { padding: 8px 16px; background: #e7f5ff; color: var(--primary-dark); border: 1px solid #d0ebff; border-radius: 10px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.15s; }
+.tp-btn-now:hover { background: #d0ebff; border-color: var(--primary); }
+.time-picker-actions { display: flex; gap: 10px; width: 100%; margin-top: 10px; }
+.tp-btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.15s; }
+.tp-btn-cancel { background: #f1f3f5; color: #495057; }
+.tp-btn-cancel:hover { background: #e9ecef; }
+.tp-btn-confirm { background: var(--c-reminder); color: #fff; box-shadow: 0 4px 12px rgba(245,159,0,0.3); }
+.tp-btn-confirm:hover { background: #e67700; box-shadow: 0 6px 16px rgba(245,159,0,0.4); }
+
+/* تقویم */
+.calendar-card { background: #fffdf8; border: 1px solid #f1e3d3; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #fdfbf7, #f4ebd9); border-bottom: 1px solid #f1e3d3; padding: 16px; }
+.calendar-header h2 { color: #5c4033; font-family: 'Tahoma', serif; font-size: 17px; letter-spacing: 1px; transition: all 0.2s; }
+.calendar-header h2:hover { color: #1971c2; transform: scale(1.05); }
+.nav-btn { background: #fff; border: 1px solid #e8d8c3; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; color: #8c6b4a; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: all 0.2s; }
+.nav-btn:hover { background: #fdfbf7; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.nav-btn:active { transform: scale(0.95); }
+.calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: #8c6b4a; margin-bottom: 12px; font-weight: 700; border-bottom: 1px dashed #e8d8c3; padding-bottom: 8px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; border-radius: 8px; background: #fff; border: 1px solid #f0ece6; color: #333; cursor: pointer; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease; }
+.cal-day:active { transform: scale(0.92); background: #f9f9f9; }
+.cal-day.empty { background: transparent; border: none; box-shadow: none; cursor: default; }
+.cal-day.today { border: 2px solid #4dabf7; color: #1971c2; font-weight: 800; background: #f0f8ff; }
+.cal-day.has-note { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; font-weight: 700; }
+.cal-day.has-reminder { background: #fef3c7; border: 1.5px solid #fcd34d; color: #b45309; font-weight: 700; }
+.cal-day.has-note.has-reminder { background: linear-gradient(135deg, #e0f2fe 50%, #fef3c7 50%); border-color: #fcd34d; color: #92400e; }
+.cal-day.overdue { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; font-weight: 700; }
+
+/* استایل جدید برای روزهای تعطیل و جمعه */
+.cal-day.holiday { color: #fa5252 !important; font-weight: 800; border-color: #ffc9c9 !important; background-color: #fff5f5 !important; }
+.cal-day.holiday::after { background: #fa5252 !important; }
+.cal-day.friday { color: #fa5252 !important; font-weight: 700; }
+
+.cal-day.has-note::after, .cal-day.has-reminder::after, .cal-day.overdue::after { content: ''; position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.8; }
+.calendar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed #e8d8c3; font-size: 11px; color: #8c6b4a; font-weight: 600; }
+.calendar-legend span { display: flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.dot-note { background: #e0f2fe; border: 1px solid #bae6fd; }
+.dot-reminder { background: #fef3c7; border: 1px solid #fcd34d; }
+.dot-overdue { background: #fee2e2; border: 1px solid #fca5a5; }
+.dot-today { background: #f0f8ff; border: 2px solid #4dabf7; }
+.dot-holiday { background: #ffe3e3; border: 1px solid #fa5252; }
+
+/* ====== پنجره‌های عمومی ====== */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.open { display: flex; }
+.modal-box { background: #fff; border-radius: 16px; width: 100%; max-width: 500px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: modalIn 0.2s ease; }
+.all-notes-box { max-width: 560px; }
+@keyframes modalIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); background: linear-gradient(90deg, #e7f5ff, #fff); border-radius: 16px 16px 0 0; }
+.modal-header h2 { font-size: 15px; color: var(--primary-dark); }
+.modal-close { background: #fff; border: 1.5px solid var(--border); width: 32px; height: 32px; border-radius: 8px; font-size: 14px; cursor: pointer; color: #495057; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.modal-close:hover { background: #ffe3e3; border-color: #ffc9c9; color: #c92a2a; }
+.modal-body { padding: 14px; overflow-y: auto; flex: 1; padding-bottom: 70px; }
+
+/* ====== لیست یادداشت‌ها ====== */
+.all-notes-count { font-size: 11px; color: var(--muted); margin-bottom: 8px; padding: 4px 8px; background: #f8f9fa; border-radius: 6px; text-align: center; font-weight: 700; }
+.list-divider { display: flex; align-items: center; text-align: center; color: #adb5bd; font-size: 11px; font-weight: bold; margin: 10px 0; }
+.list-divider::before, .list-divider::after { content: ''; flex: 1; border-bottom: 1.5px dashed #e9ecef; }
+.list-divider span { padding: 2px 8px; color: #e67700; background: #fff4e6; border-radius: 12px; border: 1px solid #ffe8cc; }
+
+.note-card { padding: 8px 10px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #f1e3d3; position: relative; margin-bottom: 6px; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 4px; }
+.note-card:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+.note-card.selected-for-del { background: #fff5f5; border-color: #ffc9c9; }
+.note-card.clickable { cursor: pointer; }
+.note-top-row { display: flex; justify-content: space-between; align-items: center; }
+.note-title-wrap { display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
+.note-checkbox { width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary); border-radius: 3px; flex-shrink: 0; }
+.note-card h3 { font-size: 13px; color: var(--text); margin: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-actions-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-right: 6px; }
+.note-actions-wrap .group-badge { font-size: 9px; padding: 2px 6px; margin-left: 2px; }
+.btn-action-icon { background: #f1f3f5; border: none; border-radius: 5px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; transition: all 0.15s; }
+.btn-action-icon.edit { background: #e7f5ff; color: #1971c2; }
+.btn-action-icon.edit:hover { background: #d0ebff; }
+.btn-action-icon.delete { background: #ffe3e3; color: #c92a2a; }
+.btn-action-icon.delete:hover { background: #ffc9c9; }
+.note-card p { font-size: 11px; color: #868e96; line-height: 1.4; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.meta-row { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 6px; align-items: center; overflow-x: auto; padding-bottom: 2px; }
+.meta-row::-webkit-scrollbar { display: none; }
+.created-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; font-size: 9.5px; background: #e7f5ff; color: #1971c2; font-weight: 600; border: 1px solid #d0ebff; white-space: nowrap; }
+.reminder-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; font-size: 9.5px; background: #ffe3e3; color: #c92a2a; font-weight: 700; border: 1px solid #ffc9c9; white-space: nowrap; }
+.reminder-badge.future { background: #fff3bf; color: #b45309; border-color: #ffe066; }
+.group-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; font-size: 9.5px; background: #f3f0ff; color: #6741d9; font-weight: 600; border: 1px solid #e5dbff; white-space: nowrap; }
+
+.holiday-badge { display: block; width: 100%; text-align: center; padding: 8px; border-radius: 8px; font-size: 13px; background: #fff5f5; color: #c92a2a; font-weight: 800; border: 1.5px dashed #fa5252; margin-bottom: 12px; }
+
+.row-number { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 50%; font-size: 10px; font-weight: 800; margin-right: 4px; flex-shrink: 0; }
+.row-number.future { background: #e7f5ff; color: #1971c2; border: 1px solid #a5d8ff; }
+.row-number.past { background: #ffe3e3; color: #c92a2a; border: 1px solid #ffc9c9; }
+
+.empty-msg { text-align: center; color: #adb5bd; padding: 20px 0; font-size: 12px; }
+
+/* نوار شناور حذف گروهی */
+.bulk-action-bar { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-radius: 0 0 16px 16px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05); animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.bulk-action-bar span { font-size: 12px; font-weight: 700; color: #c92a2a; }
+.btn-bulk-delete { background: #fa5252; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-family: inherit; font-weight: 700; cursor: pointer; font-size: 12px; transition: background 0.15s; }
+.btn-bulk-delete:hover { background: #e03131; }
+
+/* انیمیشن لرزش زنگ */
+@keyframes ring { 0% { transform: rotate(0); } 10% { transform: rotate(15deg); } 20% { transform: rotate(-10deg); } 30% { transform: rotate(15deg); } 40% { transform: rotate(-10deg); } 50% { transform: rotate(15deg); } 60% { transform: rotate(-10deg); } 70% { transform: rotate(15deg); } 80% { transform: rotate(-10deg); } 90% { transform: rotate(15deg); } 100% { transform: rotate(0); } }
+.animate-ring { display: inline-block; animation: ring 1s infinite; }
+
+/* =========================================
+   سیستم قفل کلاسیک
+   ========================================= */
+.lock-screen { position: fixed; inset: 0; background: #f0f4f8; z-index: 9999; display: flex; align-items: center; justify-content: center; font-family: 'Tahoma', sans-serif; }
+.lock-screen.hidden { display: none; }
+.lock-box { background: #ffffff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.08), 0 5px 15px rgba(0,0,0,0.05); text-align: center; width: 90%; max-width: 360px; border: 1px solid #e1e8f0; }
+.lock-icon { font-size: 50px; margin-bottom: 20px; display: inline-block; background: #e7f5ff; width: 90px; height: 90px; line-height: 90px; border-radius: 50%; box-shadow: inset 0 2px 10px rgba(77,171,247,0.1); }
+.lock-box h2 { font-size: 22px; margin-bottom: 8px; color: #2c3e50; font-weight: 800; }
+.lock-box p { font-size: 13px; color: #7f8c8d; margin-bottom: 30px; }
+.lock-section input { width: 100%; padding: 14px; border: 1.5px solid #dce2e8; background: #f8fafc; border-radius: 12px; font-size: 18px; text-align: center; margin-bottom: 15px; color: #2c3e50; letter-spacing: 2px; transition: all 0.2s; outline: none; }
+.lock-section input:focus { border-color: #4dabf7; background: #fff; box-shadow: 0 0 0 3px rgba(77,171,247,0.15); }
+.lock-section button { width: 100%; padding: 14px; background: #4dabf7; color: #fff; border: none; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(77,171,247,0.3); }
+.lock-section button:active { transform: scale(0.98); background: #339af0; }
+.pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 240px; margin: 0 auto; }
+.pattern-dot { width: 60px; height: 60px; background: #f1f3f5; border: 2px solid #ced4da; border-radius: 50%; cursor: pointer; transition: all 0.2s; }
+.pattern-dot.active { background: #4dabf7; border-color: #1971c2; transform: scale(1.1); box-shadow: 0 0 15px rgba(77,171,247,0.5); }
+
+/* =========================================
+   هشدار کلاسیک
+   ========================================= */
+.alarm-classic-box {
+  max-width: 380px !important;
+  border-radius: 24px !important;
+  border: 1px solid #e1e8f0;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3) !important;
+}
+.alarm-info-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[dir="ltr"] .alarm-info-box { text-align: left; }
+.alarm-group-text {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  display: flex;
+}
+.alarm-title-text {
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.alarm-btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #4dabf7;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(77,171,247,0.3);
+  transition: all 0.2s;
+}
+.alarm-btn-danger {
+  width: 100%;
+  padding: 14px;
+  background: #fa5252;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(250,82,82,0.3);
+  transition: all 0.2s;
+}
+.alarm-btn-primary:active, .alarm-btn-danger:active { transform: scale(0.98); }
+
+/* مدیریت گروه‌ها */
+.group-manage-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: #fbfcfd; }
+.group-manage-item span { font-weight: 600; color: var(--text); }
+.group-manage-actions { display: flex; gap: 6px; }
+.group-manage-actions button { border: none; background: #e7f5ff; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+.group-manage-actions button.btn-del-group { background: #ffe3e3; }
