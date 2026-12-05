@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>یادداشت روزانه</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- صفحه قفل کلاسیک -->
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <h2 id="lockTitle" data-i18n="lockScreenTitle">برنامه قفل است</h2>
+      <p id="lockSubtitle" data-i18n="lockScreenSubtitle">برای ورود، احراز هویت کنید.</p>
+      
+      <!-- بخش پین‌کد -->
+      <div id="pinSection" class="lock-section hidden">
+        <input type="password" id="pinInput" placeholder="رمز عبور" data-i18n-ph="pinInputPh" maxlength="20" onkeypress="if(event.key === 'Enter') verifyPin()">
+        <button onclick="verifyPin()" data-i18n="btnLogin">ورود</button>
+      </div>
+
+      <!-- بخش الگو -->
+      <div id="patternSection" class="lock-section hidden">
+        <div class="pattern-grid" id="patternGrid">
+          <div class="pattern-dot" data-index="0"></div><div class="pattern-dot" data-index="1"></div><div class="pattern-dot" data-index="2"></div>
+          <div class="pattern-dot" data-index="3"></div><div class="pattern-dot" data-index="4"></div><div class="pattern-dot" data-index="5"></div>
+          <div class="pattern-dot" data-index="6"></div><div class="pattern-dot" data-index="7"></div><div class="pattern-dot" data-index="8"></div>
+        </div>
+        <p style="font-size:11px; margin-top:10px; color:#888;" data-i18n="patternHint">نقاط را به ترتیب وصل کنید</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- نوار بالا: زبان، قفل، تنظیمات صدا -->
+    <div class="lang-bar">
+      <div class="lang-buttons">
+        <button class="lang-btn" data-lang="fa" onclick="setLang('fa')">🇮🇷 فارسی</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">🇸🇦 عربي</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+      <div class="top-icons">
+        <button class="icon-btn" onclick="openSoundModal()" title="تنظیمات صدای هشدار">🔔</button>
+        <button class="icon-btn" onclick="openSecurityModal()" title="تنظیمات قفل">🔐</button>
+      </div>
+    </div>
+
+    <!-- هدر -->
+    <div class="top-actions-row">
+      <div class="top-text-block">
+        <div class="top-text-line1" data-i18n="appSubtitle">دفترچه یادآوری</div>
+        <div class="top-text-line2" data-i18n="companyName">شرکت توسعه فناوری زبردست</div>
+      </div>
+      <button class="btn-all-notes" onclick="openAllNotesModal()" title="همه یادداشت‌ها">
+        <span>📋</span>
+        <span data-i18n="allNotesBtn">همه یادداشت‌ها</span>
+      </button>
+    </div>
+
+    <!-- فرم یادداشت جدید -->
+    <div class="card form-card">
+      <div class="card-header editor-header">
+        <h2 data-i18n="newNote">✍️ یادداشت جدید</h2>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <label class="field-label label-title" data-i18n="titleLabel">عنوان</label>
+          <input type="text" id="noteTitle" placeholder="عنوان یادداشت..." maxlength="60" data-i18n-ph="titlePh">
+        </div>
+
+        <div class="field">
+          <label class="field-label label-body" data-i18n="bodyLabel">متن یادداشت</label>
+          <textarea id="noteBody" placeholder="متن یادداشت را بنویس..." rows="4" data-i18n-ph="bodyPh"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label label-group" data-i18n="groupLabel">📁 گروه یادداشت</label>
+          <div id="groupSelectContainer">
+            <select id="noteGroup" class="group-select"></select>
+            <input type="text" id="newGroupName" class="new-group-input" style="display:none;" placeholder="نام گروه جدید..." data-i18n-ph="newGroupPh">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label label-reminder" data-i18n="reminderLabel">⏰ تاریخ و ساعت یادآوری</label>
+          <div class="reminder-picker">
+            <div class="rem-pane" data-cal="persian">
+              <div class="date-part">
+                <select id="remYear_persian"></select>
+                <select id="remMonth_persian"></select>
+                <select id="remDay_persian"></select>
+              </div>
+              <div class="time-part" onclick="openTimePicker('persian')">
+                <span class="time-display" id="remTimeDisplay_persian">۰۰:۰۰</span>
+              </div>
+            </div>
+            <div class="rem-pane" data-cal="hijri">
+              <div class="date-part">
+                <select id="remYear_hijri"></select>
+                <select id="remMonth_hijri"></select>
+                <select id="remDay_hijri"></select>
+              </div>
+              <div class="time-part" onclick="openTimePicker('hijri')">
+                <span class="time-display" id="remTimeDisplay_hijri">۰۰:۰۰</span>
+              </div>
+            </div>
+            <div class="rem-pane" data-cal="gregorian">
+              <div class="date-part">
+                <select id="remYear_gregorian"></select>
+                <select id="remMonth_gregorian"></select>
+                <select id="remDay_gregorian"></select>
+              </div>
+              <div class="time-part" onclick="openTimePicker('gregorian')">
+                <span class="time-display" id="remTimeDisplay_gregorian">۰۰:۰۰</span>
+              </div>
+            </div>
+            <input type="hidden" id="remTime_persian">
+            <input type="hidden" id="remTime_hijri">
+            <input type="hidden" id="remTime_gregorian">
+            <input type="datetime-local" id="noteReminder" class="hidden-reminder" tabindex="-1">
+          </div>
+        </div>
+
+        <button id="saveBtn" class="btn-save" onclick="saveNote()" data-i18n="saveBtn">💾 ذخیره یادداشت</button>
+      </div>
+    </div>
+
+    <!-- تقویم -->
+    <div class="card calendar-card">
+      <div class="card-header calendar-header">
+        <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
+        <h2 id="calendarTitle" onclick="openCalendarSelectModal()" style="cursor: pointer;" title="کلیک کنید برای انتخاب سال و ماه"></h2>
+        <button class="nav-btn" onclick="changeMonth(1)">▶</button>
+      </div>
+      <div class="card-body">
+        <div class="calendar-weekdays" id="weekdayRow"></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="calendar-legend" id="calendarLegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال انتخاب سال و ماه تقویم -->
+  <div id="calendarSelectModal" class="modal-overlay" onclick="closeCalendarSelectModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 350px;">
+      <div class="modal-header">
+        <h2 data-i18n="selectCalTitle">📅 انتخاب سال و ماه</h2>
+        <button class="modal-close" onclick="closeCalendarSelectModal()">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px; padding-bottom: 20px;">
+        <div class="field" style="margin: 0;">
+          <label class="field-label" data-i18n="year">سال</label>
+          <select id="selectYear" onchange="applyCalendarSelection()" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #ccc;"></select>
+        </div>
+        <div class="field" style="margin: 0;">
+          <label class="field-label" data-i18n="month">ماه</label>
+          <select id="selectMonth" onchange="applyCalendarSelection()" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #ccc;"></select>
+        </div>
+        <button class="btn-save" style="margin-top: 10px;" onclick="closeCalendarSelectModal()" data-i18n="confirm">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تنظیمات صدای هشدار -->
+  <div id="soundModal" class="modal-overlay" onclick="closeSoundModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 data-i18n="soundSettingsTitle">🔔 تنظیمات صدای هشدار</h2>
+        <button class="modal-close" onclick="closeSoundModal()">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px;">
+        <div class="field">
+          <label class="field-label" data-i18n="chooseSound">انتخاب صدا:</label>
+          <select id="alarmSoundSelect" onchange="saveSoundSetting()">
+            <option value="default" data-i18n="soundDefault">پیش‌فرض (بوق)</option>
+            <option value="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" data-i18n="soundDigital">دیجیتال</option>
+            <option value="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" data-i18n="soundClassic">ساعت زنگ‌دار</option>
+            <option value="custom" data-i18n="soundCustom">فایل صوتی شخصی...</option>
+          </select>
+        </div>
+        
+        <div id="customSoundBox" style="display: none; margin-top: 10px;">
+          <label class="field-label" data-i18n="uploadSound">آپلود فایل صوتی:</label>
+          <input type="file" id="customSoundFile" accept="audio/*" onchange="handleCustomSoundUpload(this)" style="margin-top:5px; font-size: 12px;">
+          <p style="font-size:11px; color:#888; margin-top:5px;" data-i18n="uploadSoundHint">فایل شما در حافظه مرورگر ذخیره می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تنظیمات امنیتی قفل -->
+  <div id="securityModal" class="modal-overlay" onclick="closeSecurityModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 data-i18n="secSettingsTitle">🔐 تنظیمات قفل</h2>
+        <button class="modal-close" onclick="closeSecurityModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" data-i18n="secChooseType">نوع قفل را انتخاب کنید:</label>
+          <select id="lockTypeSelect" onchange="toggleLockInputs()">
+            <option value="none" data-i18n="secNone">بدون قفل</option>
+            <option value="pin" data-i18n="secPin">اعداد و حروف (پین‌کد)</option>
+            <option value="pattern" data-i18n="secPattern">الگو (نقاط)</option>
+          </select>
+        </div>
+
+        <div id="pinSetup" style="display:none; margin-top:15px;">
+          <input type="password" id="setupPinInput" placeholder="رمز عبور جدید" data-i18n-ph="secPinPh" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+        </div>
+
+        <div id="patternSetup" style="display:none; margin-top:15px;">
+          <p style="font-size:12px; color:#666; margin-bottom:5px;" data-i18n="secPatternHint">الگوی جدید را رسم کنید:</p>
+          <div class="pattern-grid" id="setupPatternGrid">
+            <div class="pattern-dot" data-index="0"></div><div class="pattern-dot" data-index="1"></div><div class="pattern-dot" data-index="2"></div>
+            <div class="pattern-dot" data-index="3"></div><div class="pattern-dot" data-index="4"></div><div class="pattern-dot" data-index="5"></div>
+            <div class="pattern-dot" data-index="6"></div><div class="pattern-dot" data-index="7"></div><div class="pattern-dot" data-index="8"></div>
+          </div>
+        </div>
+
+        <button class="btn-save" style="margin-top:20px;" onclick="saveSecuritySettings()" data-i18n="secSaveBtn">ذخیره تنظیمات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مدیریت گروه‌ها -->
+  <div id="manageGroupsModal" class="modal-overlay" onclick="closeManageGroupsModal(event)" style="z-index: 1100;">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 data-i18n="manageGroupsTitle">📁 مدیریت گروه‌ها</h2>
+        <button class="modal-close" onclick="closeManageGroupsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="customGroupsList" style="margin-bottom: 20px;"></div>
+        
+        <div class="field" style="border-top: 1px dashed #ddd; padding-top: 15px;">
+          <label class="field-label" data-i18n="addGroupTitle" style="background:#ebfbee; color:#2b8a3e;">➕ افزودن گروه</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newGroupNameManage" placeholder="نام گروه..." data-i18n-ph="groupNewPlaceholder" style="flex:1; padding:10px; border-radius:8px; border:1px solid #ccc;">
+            <button onclick="addNewGroupFromManage()" style="padding:10px 15px; background:#40c057; color:#fff; border:none; border-radius:8px; cursor:pointer;" data-i18n="btnRegister">ثبت</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره جزئیات روز -->
+  <div id="dayModal" class="modal-overlay" onclick="closeDayModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="modalTitle">جزئیات روز</h2>
+        <button class="modal-close" onclick="closeDayModal()">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- پنجره همه یادداشت‌ها -->
+  <div id="allNotesModal" class="modal-overlay" onclick="closeAllNotesModal(event)">
+    <div class="modal-box all-notes-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 data-i18n="allNotesTitle">📋 همه یادداشت‌ها</h2>
+        <button class="modal-close" onclick="closeAllNotesModal()">✕</button>
+      </div>
+      <div class="filter-bar" style="display:flex; gap:10px; align-items:center;">
+        <select id="filterGroup" class="filter-select" onchange="openAllNotesModal()" style="flex:1;">
+          <option value="all" data-i18n="allGroups">همه گروه‌ها</option>
+        </select>
+        <button onclick="openManageGroupsModal()" style="background:#f1f3f5; border:1px solid #ddd; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:16px;" title="مدیریت گروه‌ها">⚙️</button>
+      </div>
+      <div id="allNotesBody" class="modal-body"></div>
+      <div id="bulkActionBar" class="bulk-action-bar" style="display: none;">
+        <span id="selectedCount">۰ انتخاب شده</span>
+        <button class="btn-bulk-delete" onclick="bulkDelete()">🗑️ حذف انتخاب‌شده‌ها</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره انتخاب ساعت -->
+  <div id="timePickerModal" class="modal-overlay" onclick="closeTimePicker(event)">
+    <div class="modal-box time-picker-box" onclick="event.stopPropagation()">
+      <div class="modal-header time-picker-header">
+        <h2 data-i18n="selectTime">⏱ انتخاب ساعت</h2>
+        <button class="modal-close" onclick="closeTimePicker()">✕</button>
+      </div>
+      <div class="modal-body time-picker-body">
+        <div class="time-picker-display">
+          <div class="tp-group">
+            <span class="tp-label" data-i18n="hourLabel">ساعت</span>
+            <input type="text" inputmode="numeric" id="tp-hour" maxlength="2" class="tp-input" oninput="handleTimeInput(this, 23)" onfocus="this.select()">
+          </div>
+          <span class="tp-colon">:</span>
+          <div class="tp-group">
+            <span class="tp-label" data-i18n="minuteLabel">دقیقه</span>
+            <input type="text" inputmode="numeric" id="tp-minute" maxlength="2" class="tp-input" oninput="handleTimeInput(this, 59)" onfocus="this.select()">
+          </div>
+        </div>
+        <div class="time-picker-shortcuts">
+          <button class="tp-btn-now" onclick="setTimePickerNow()" data-i18n="nowBtn">⏱ حالا</button>
+        </div>
+        <div class="time-picker-actions">
+          <button class="tp-btn tp-btn-cancel" onclick="closeTimePicker()" data-i18n="cancel">لغو</button>
+          <button class="tp-btn tp-btn-confirm" onclick="applyTimePicker()" data-i18n="confirm">تأیید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال هشدار کلاسیک -->
+  <div id="alarmAlertModal" class="modal-overlay" style="z-index: 2000; background: rgba(0,0,0,0.7);">
+    <div class="modal-box alarm-classic-box" onclick="event.stopPropagation()">
+      <div class="modal-body" style="padding: 30px 20px; text-align: center;">
+        <div style="font-size: 50px; margin-bottom: 15px;" class="animate-ring">⏰</div>
+        <h2 data-i18n="notificationTitle" style="color: #e67700; margin-bottom: 10px; font-size: 20px;">یادآوری</h2>
+        
+        <div class="alarm-info-box">
+           <!-- گروه به صورت کادر (Badge) در خط اول -->
+           <div id="alarmAlertGroup" class="alarm-group-text">📁 گروه...</div>
+           <!-- عنوان در خط دوم -->
+           <div id="alarmAlertNoteTitle" class="alarm-title-text">عنوان یادداشت...</div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-direction: column; margin-top: 20px;">
+          <button onclick="openAlertedNote()" class="alarm-btn-primary" data-i18n="viewNoteBtn">📖 مشاهده یادداشت</button>
+          <button onclick="stopAlarm()" class="alarm-btn-danger" data-i18n="stopAlarmBtn">🛑 خاموش کردن زنگ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال نمایش تک یادداشت -->
+  <div id="singleNoteModal" class="modal-overlay" onclick="closeSingleNoteModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 450px;">
+      <div class="modal-header" style="background: linear-gradient(90deg, #fff4e6, #fff);">
+        <h2 id="singleNoteTitle" style="color: #d9480f;">عنوان</h2>
+        <button class="modal-close" onclick="closeSingleNoteModal()">✕</button>
+      </div>
+      <div class="modal-body" style="padding-bottom: 20px;">
+        <div id="singleNoteGroup" style="margin-bottom: 12px;"></div>
+        <p id="singleNoteBody" style="font-size: 14px; line-height: 1.8; color: #333; white-space: pre-wrap;"></p>
+        <div id="singleNoteDate" style="font-size: 11px; color: #888; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #eee;"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="alarmAudio" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
