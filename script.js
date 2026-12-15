@@ -1,3 +1,8 @@
+// بازنشانی موقت قفل برای ریکاوری
+if (new URLSearchParams(window.location.search).get('resetlock') === '1') {
+  localStorage.removeItem('app_lock_type');
+  localStorage.removeItem('app_lock_value');
+}
 // ====== متغیرهای سیستم قفل و صدا ======
 let lockType = localStorage.getItem('app_lock_type') || 'none';
 let lockValue = localStorage.getItem('app_lock_value') || '';
